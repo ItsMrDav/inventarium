@@ -1,5 +1,5 @@
 import ProductsChart from '@/components/products-chart';
-import Siderbar from '@/components/sidebar';
+import Sidebar from '@/components/sidebar';
 import { getCurrentUser } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
 import { TrendingUpIcon } from 'lucide-react';
@@ -79,10 +79,10 @@ export default async function DashboardPage() {
     });
   }
 
-  // console.log(totalProducts);
+  // recent.forEach(e => console.log(e));
   return (
     <div className="min-h-screen bg-gray-50">
-      <Siderbar currentPath="/dashboard" />
+      <Sidebar currentPath="/dashboard" />
       <main className="ml-64 p-8">
         {/* Header */}
         <div className="mb-8">
@@ -104,7 +104,7 @@ export default async function DashboardPage() {
             <h2 className="text-lg font-semibold text-gray-900 mb-6">
               Key Metrics
             </h2>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-3 gap-6 p-10">
               <div className="text-center">
                 <div className="text-3xl font-bold text-gray-900">
                   {totalProducts}
@@ -147,7 +147,9 @@ export default async function DashboardPage() {
           {/* Inventory Over Time */}
           <div className="bg-white rounded-lg border border-gray-200 p-6">
             <div className="flex items-center justify-between mb-6">
-              <h2>New products per week</h2>
+              <h2 className="text-lg font-semibold text-gray-900 mb-6">
+                New products per week
+              </h2>
             </div>
             <div className="h-48">
               <ProductsChart data={weeklyProductsData} />
@@ -165,7 +167,7 @@ export default async function DashboardPage() {
             </div>
 
             <div className="space-y-3">
-              {recent.map((product, key) => {
+              {recent.map(product => {
                 const stockLevel =
                   product.quantity === 0
                     ? 0
@@ -184,7 +186,7 @@ export default async function DashboardPage() {
                 ];
                 return (
                   <div
-                    key={key}
+                    key={product.id}
                     className="flex items-center justify-between p-3 rounded-lg bg-gray-50"
                   >
                     <div className="flex items-center gap-3">
