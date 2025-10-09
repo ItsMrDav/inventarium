@@ -26,7 +26,7 @@ function LoadingSidebar() {
       <div className="mb-8">
         <div className="flex items-center space-x-2 mb-4">
           <BarChart3 className="w-7 h-7" />
-          <span className="text-lg font-semibold">Inventory App</span>
+          <span className="text-lg font-semibold">Inventarium</span>
         </div>
       </div>
 
