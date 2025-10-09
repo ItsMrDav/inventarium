@@ -18,13 +18,15 @@ Inventarium is a full-stack inventory management application built with Next.js,
 
 ## Folder Structure
 
+```
 inventarium/
-├── app/ # Next.js App Router pages & routes
-├── lib/ # Server actions, Prisma, and auth logic
-├── prisma/ # Prisma schema and migrations
+├── app/        # Next.js App Router pages & routes
+├── lib/        # Server actions, Prisma, and auth logic
+├── prisma/     # Prisma schema and migrations
 ├── components/ # Reusable UI components
-├── public/ # Static assets
-└── stack/ # Authentication
+├── public/     # Static assets
+└── stack/      # Authentication
+```
 
 ## Tech Stack
 

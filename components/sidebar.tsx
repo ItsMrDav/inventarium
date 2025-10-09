@@ -47,11 +47,22 @@ export default function Sidebar({
         })}
       </nav>
 
-      <div className="absolute bottom-0 left-0 right-0 p-6 borter-t border-gray-700 cursor-pointer">
+      <div className="absolute bottom-10 left-0 right-0 p-6 borter-t border-gray-700 cursor-pointer">
         <div className="flex items-center justify-between">
           <UserButton showUserInfo />
         </div>
       </div>
+
+      <p className="text-xs absolute bottom-0 left-0 right-0 px-6 py-2 text-gray-700">
+        &copy; {new Date().getFullYear()} built by{' '}
+        <Link
+          className="hover:text-gray-600"
+          target="_blank"
+          href="https://www.linkedin.com/in/davut-simsek/"
+        >
+          Davut Simsek
+        </Link>
+      </p>
     </div>
   );
 }
