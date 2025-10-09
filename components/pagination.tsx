@@ -1,4 +1,3 @@
-import { get } from 'http';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 
@@ -24,8 +23,8 @@ export default function Pagination({
 
   const getVisiblePages = () => {
     const delta = 2;
-    const range = [];
-    const rangeWithDots = [];
+    const range: number[] = [];
+    const rangeWithDots: (number | string)[] = [];
 
     for (
       let i = Math.max(2, currentPage - delta);
@@ -58,14 +57,14 @@ export default function Pagination({
   const visiblePages = getVisiblePages();
 
   return (
-    <nav className="flex items-center justify-center gap-2">
+    <nav className="flex items-center justify-center gap-1">
       <Link
         className={`flex items-center px-3 py-2 text-sm rounded-lg ${
           currentPage <= 1
             ? 'text-gray-400 cursor-not-allowed bg-gray-100 border border-gray-300'
-            : 'text-gray-700 cursor-not-allowed bg-white border border-gray-300'
+            : 'text-gray-700 hover:bg-gray-100 bg-white border border-gray-300'
         }`}
-        href={getPageUrl(currentPage - 1)}
+        href={currentPage > 1 ? getPageUrl(currentPage - 1) : '#'}
         aria-disabled={currentPage <= 1}
       >
         <ChevronLeft className="w-5 h-5" />
@@ -86,7 +85,7 @@ export default function Pagination({
           <Link
             className={`px-3 py-2 text-sm rounded-lg ${
               isCurrentPage
-                ? 'bg-purple-600 text-white'
+                ? 'bg-purple-600 text-white border border-purple-600'
                 : 'text-gray-700 hover:bg-gray-100 bg-white border border-gray-300'
             }`}
             key={key}
@@ -101,9 +100,9 @@ export default function Pagination({
         className={`flex items-center px-3 py-2 text-sm rounded-lg ${
           currentPage >= totalPages
             ? 'text-gray-400 cursor-not-allowed bg-gray-100 border border-gray-300'
-            : 'text-gray-700 cursor-not-allowed bg-white border border-gray-300'
+            : 'text-gray-700 hover:bg-gray-100 bg-white border border-gray-300'
         }`}
-        href={getPageUrl(currentPage + 1)}
+        href={currentPage < totalPages ? getPageUrl(currentPage + 1) : '#'}
         aria-disabled={currentPage >= totalPages}
       >
         <ChevronRight className="w-5 h-5" />

@@ -46,7 +46,7 @@ export default async function InventoryPage({
                 Inventory
               </h1>
               <p className="text-sm text-gray-500">
-                Manage your product and track inventory levels.
+                Manage your product and track inventory levels
               </p>
             </div>
           </div>
