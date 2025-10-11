@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "next dev --turbopack",
-    "build": "next build --turbopack",
+    "build": "npm run migrate:deploy && next build --turbopack",
+    "build:code": "next build --turbopack",
     "start": "next start",
     "lint": "eslint",
     "postinstall": "prisma generate",
